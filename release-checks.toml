@@ -1,0 +1,55 @@
+# Release checks: run them against a deployment before and after each release.
+#
+# [[invariant]]: each query runs against the deployment's Postgres database and must
+# return no rows. A row names a record that breaks the property.
+#
+# [[smoke]]: request flows for a deployment with no connected Microsoft tenant, so they
+# never read or change tenant data. "SIGN IN <email>" means the following requests carry
+# that person's identity headers, as the sign-in proxy would set them (see
+# docs/hosting.md); each other step is "<METHOD> <path> [JSON body] -> <status>".
+# tests/test_release_check.py and tests/test_hosting_workflows.py keep both in step
+# with the code.
+
+[[invariant]]
+name = "every executed plan was approved by a person or a standing grant"
+sql = "SELECT p.plan_id FROM plans p WHERE p.status IN ('executed','verified') AND (p.approval_kind IS NULL OR p.approved_at IS NULL OR (p.approval_kind='person' AND p.approved_by IS NULL) OR (p.approval_kind='grant' AND NOT EXISTS (SELECT 1 FROM execution_runs r JOIN standing_grants g ON g.grant_id=r.grant_id AND g.version=r.grant_version WHERE r.plan_id=p.plan_id AND g.granted_by IS NOT NULL AND g.granted_at <= p.approved_at)))"
+
+[[invariant]]
+name = "approval precedes every first tenant write"
+sql = "SELECT r.run_id FROM execution_runs r LEFT JOIN plans p USING (plan_id) WHERE r.first_write_at IS NOT NULL AND (p.plan_id IS NULL OR p.approved_at IS NULL OR p.approval_kind IS NULL OR r.first_write_at < p.approved_at)"
+
+[[invariant]]
+name = "a plan has only one canonical execution run"
+sql = "SELECT plan_id FROM execution_runs GROUP BY plan_id HAVING count(*) > 1"
+
+[[invariant]]
+name = "standing grants never exceed their daily cap"
+sql = "SELECT r.grant_id, r.local_date FROM grant_reservations r JOIN standing_grants g ON g.grant_id = r.grant_id AND g.version = r.grant_version GROUP BY r.grant_id, r.local_date HAVING sum(r.targets) > min(g.daily_cap)"
+
+[[smoke]]
+name = "unsigned callers are refused"
+steps = [
+  "POST /api/plans/unknown/execute {} -> 401",
+]
+
+[[smoke]]
+name = "a signed-in person without a tenant gets a clear refusal"
+steps = [
+  "SIGN IN operator@checks.invalid",
+  "GET /api/me -> 200",
+  "POST /api/plans {cve_id: 'CVE-2026-0001'} -> 409",
+  "POST /api/diagnose {upn: 'someone@checks.invalid'} -> 409",
+  "GET /api/fleet/signin-history -> 409",
+  "GET /api/fleet/inventory -> 409",
+]
+
+[[smoke]]
+name = "every scenario page can read back its last run"
+steps = [
+  "SIGN IN viewer@checks.invalid",
+  "GET /api/fleet/latest -> 200",
+  "GET /api/scenarios/cves/latest -> 200",
+  "GET /api/leaver-assurance/runs/latest -> 200",
+  "GET /api/watchdog/runs/latest -> 200",
+  "GET /api/provisioning/diagnose/latest -> 200",
+]

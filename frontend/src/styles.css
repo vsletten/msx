@@ -1,0 +1,232 @@
+/*
+ * Design tokens for the operations portal: primitives (neutral 30…970,
+ * blue/green/yellow/red) and the semantic roles built on them (text, grounds,
+ * lines, actions).
+ *
+ * Three palette blocks: bare :root is light; prefers-color-scheme dark applies
+ * unless the operator pinned light; data-theme="dark" is the explicit toggle.
+ * The dark palette inverts the light roles.
+ */
+
+/* Vendored fonts (SIL OFL 1.1; see frontend/DEPENDENCY_LICENSE_REVIEW.md). The
+ * portal runs inside customer networks, so nothing loads from a font CDN. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-opsz-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Primitives */
+  --n-white: #ffffff;
+  --n-30: #fafafa;
+  --n-50: #f6f6f6;
+  --n-70: #eeeeee;
+  --n-100: #e7e7e7;
+  --n-200: #d1d1d1;
+  --n-300: #b0b0b0;
+  --n-400: #888888;
+  --n-500: #6d6d6d;
+  --n-900: #363636;
+  --n-950: #1e1e1e;
+  --n-970: #131313;
+  --n-black: #000000;
+
+  /* Grounds and surfaces */
+  --bg-app: var(--n-50);
+  --bg-surface: var(--n-white);
+  --bg-secondary: var(--n-50);
+  --bg-hover: var(--n-50);
+  --bg-active: var(--n-70);
+  --bg-grid: var(--n-30);
+  --bg-nav-hover: var(--n-70);
+
+  /* Text */
+  --text-primary: var(--n-900);
+  --text-secondary: var(--n-500);
+  --text-tertiary: var(--n-400);
+  --text-disabled: var(--n-200);
+  --text-inverse: var(--n-white);
+
+  /* Lines */
+  --divider: var(--n-70);
+  --border: var(--n-100);
+  --border-strong: var(--n-200);
+  --border-hover: var(--n-500);
+
+  /* Actions and selection (blue is the only accent) */
+  --btn-primary: var(--n-black);
+  --btn-primary-hover: var(--n-950);
+  --btn-primary-text: var(--n-white);
+  --link: #1d4ed8;
+  --sel-bg: #eff6ff;
+  --sel-border: #2563eb;
+  --recommended: #1d4ed8;
+  --recommended-text: #ffffff;
+  --done-dot: var(--n-900);
+  --done-dot-text: var(--n-white);
+  --tab-selected: var(--n-900);
+
+  /* Status pairs (badge background / foreground) */
+  --info-bg: #dbeafe;
+  --info-fg: #1d4ed8;
+  --success-bg: #dcfce7;
+  --success-fg: #15803d;
+  --success-icon: #16a34a;
+  --warning-bg: #fef9c3;
+  --warning-fg: #a16207;
+  --error-bg: #fee2e2;
+  --error-fg: #dc2626;
+  --error-strong: #c10619;
+
+  /* Code: light code, not a dark console */
+  --code-bg: var(--n-30);
+  --code-fg: var(--n-900);
+  --code-border: var(--n-100);
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 5%);
+  --shadow-dropdown: 0 0 0 0.5px rgb(0 0 0 / 16%), 0 3px 9px rgb(0 0 0 / 5%),
+    0 6px 18px rgb(0 0 0 / 2%);
+
+  /* Type */
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, sfmono-regular, menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-app: var(--n-970);
+    --bg-surface: var(--n-950);
+    --bg-secondary: #262626;
+    --bg-hover: #262626;
+    --bg-active: #303030;
+    --bg-grid: #1a1a1a;
+    --bg-nav-hover: #262626;
+    --text-primary: #ededed;
+    --text-secondary: #a3a3a3;
+    --text-tertiary: #8a8a8a;
+    --text-disabled: #4f4f4f;
+    --text-inverse: var(--n-950);
+    --divider: #2a2a2a;
+    --border: #333333;
+    --border-strong: #454545;
+    --border-hover: #888888;
+    --btn-primary: #ededed;
+    --btn-primary-hover: #ffffff;
+    --btn-primary-text: var(--n-950);
+    --link: #93c5fd;
+    --sel-bg: #172554;
+    --sel-border: #60a5fa;
+    --recommended: #2563eb;
+    --done-dot: #ededed;
+    --done-dot-text: var(--n-950);
+    --tab-selected: #ededed;
+    --info-bg: #1e3a8a;
+    --info-fg: #bfdbfe;
+    --success-bg: #14532d;
+    --success-fg: #bbf7d0;
+    --warning-bg: #713f12;
+    --warning-fg: #fef08a;
+    --error-bg: #7f1d1d;
+    --error-fg: #fecaca;
+    --error-strong: #fca5a5;
+    --code-bg: #141414;
+    --code-fg: #e5e5e5;
+    --code-border: #2a2a2a;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-dropdown: 0 0 0 0.5px rgb(255 255 255 / 12%), 0 3px 9px rgb(0 0 0 / 40%);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: var(--n-970);
+  --bg-surface: var(--n-950);
+  --bg-secondary: #262626;
+  --bg-hover: #262626;
+  --bg-active: #303030;
+  --bg-grid: #1a1a1a;
+  --bg-nav-hover: #262626;
+  --text-primary: #ededed;
+  --text-secondary: #a3a3a3;
+  --text-tertiary: #8a8a8a;
+  --text-disabled: #4f4f4f;
+  --text-inverse: var(--n-950);
+  --divider: #2a2a2a;
+  --border: #333333;
+  --border-strong: #454545;
+  --border-hover: #888888;
+  --btn-primary: #ededed;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-text: var(--n-950);
+  --link: #93c5fd;
+  --sel-bg: #172554;
+  --sel-border: #60a5fa;
+  --recommended: #2563eb;
+  --done-dot: #ededed;
+  --done-dot-text: var(--n-950);
+  --tab-selected: #ededed;
+  --info-bg: #1e3a8a;
+  --info-fg: #bfdbfe;
+  --success-bg: #14532d;
+  --success-fg: #bbf7d0;
+  --warning-bg: #713f12;
+  --warning-fg: #fef08a;
+  --error-bg: #7f1d1d;
+  --error-fg: #fecaca;
+  --error-strong: #fca5a5;
+  --code-bg: #141414;
+  --code-fg: #e5e5e5;
+  --code-border: #2a2a2a;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-dropdown: 0 0 0 0.5px rgb(255 255 255 / 12%), 0 3px 9px rgb(0 0 0 / 40%);
+}
+
+/* Base: 13/16 body and controls; weights 400/500/600 only. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font: 400 13px/16px var(--sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button:disabled, select:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--sel-border); outline-offset: 2px; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, .mono { font-family: var(--mono); font-size: 12px; line-height: 16px; }
+h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition: none !important; }
+}
+
+.portal-mode { padding: 8px 24px; background: var(--bg-secondary); color: var(--text-primary); font-size: 13px; }

@@ -1,0 +1,18 @@
+{
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.roleScopeTag",
+      "id": "0",
+      "displayName": "Default",
+      "description": "Built-in scope tag",
+      "isBuiltIn": true
+    },
+    {
+      "@odata.type": "#microsoft.graph.roleScopeTag",
+      "id": "4",
+      "displayName": "Field devices",
+      "description": "Devices managed by field support",
+      "isBuiltIn": false
+    }
+  ]
+}

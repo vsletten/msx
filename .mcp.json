@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "msx": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-project",
+        "python",
+        "-c",
+        "import os; root=os.path.abspath(os.environ.get(\"CLAUDE_PLUGIN_ROOT\") or os.environ.get(\"PLUGIN_ROOT\") or os.getcwd()); data=os.environ.get(\"CLAUDE_PLUGIN_DATA\") or os.environ.get(\"PLUGIN_DATA\"); data=data if data and os.path.isabs(data) else None; xdg=os.environ.get(\"XDG_STATE_HOME\"); base=xdg if xdg and os.path.isabs(xdg) else os.path.expanduser(\"~/.local/state\"); state=data or os.path.join(base,\"msx-agent\"); env=os.environ.copy(); env.setdefault(\"MSX_STATE\",os.path.join(state,\"tenant_state.json\")); env.setdefault(\"MSX_PORTAL_DATA\",os.path.join(state,\"portal\")); os.execvpe(\"uv\",[\"uv\",\"run\",\"--project\",root,\"msx\",\"mcp\"],env)"
+      ]
+    }
+  }
+}

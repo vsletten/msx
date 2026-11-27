@@ -1,0 +1,16 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#appRoleAssignments",
+  "value": [
+    {
+      "id": "ZbWBkqZhZUqk6f2y5V5ZUw",
+      "deletedDateTime": null,
+      "appRoleId": "18d14569-c3bd-439b-9a66-3a2aee01d14f",
+      "createdDateTime": "2025-10-01T08:30:00Z",
+      "principalDisplayName": "User Three",
+      "principalId": "5adf7a74-9fc1-4f7a-97df-20a184d83211",
+      "principalType": "User",
+      "resourceDisplayName": "Contoso Expense Portal",
+      "resourceId": "1c48f923-4fbb-4d37-b772-4d577eefec9e"
+    }
+  ]
+}

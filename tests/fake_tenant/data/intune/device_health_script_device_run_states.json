@@ -1,0 +1,19 @@
+{
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.deviceHealthScriptDeviceState",
+      "id": "fd2e4505-4505-fd2e-0545-2efd05452efd",
+      "detectionState": "success",
+      "lastStateUpdateDateTime": "2017-01-01T00:02:58.4418045-08:00",
+      "expectedStateUpdateDateTime": "2016-12-31T23:58:26.9294641-08:00",
+      "lastSyncDateTime": "2017-01-01T00:02:49.3205976-08:00",
+      "preRemediationDetectionScriptOutput": "Pre Remediation Detection Script Output value",
+      "preRemediationDetectionScriptError": "Pre Remediation Detection Script Error value",
+      "remediationScriptError": "Remediation Script Error value",
+      "postRemediationDetectionScriptOutput": "Post Remediation Detection Script Output value",
+      "postRemediationDetectionScriptError": "Post Remediation Detection Script Error value",
+      "remediationState": "skipped",
+      "assignmentFilterIds": ["Assignment Filter Ids value"]
+    }
+  ]
+}

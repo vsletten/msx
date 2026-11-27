@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "msx": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "${PLUGIN_ROOT}",
+        "msx",
+        "mcp"
+      ],
+      "env": {
+        "MSX_STATE": "${PLUGIN_DATA}/tenant_state.json",
+        "MSX_PORTAL_DATA": "${PLUGIN_DATA}/portal"
+      }
+    }
+  }
+}

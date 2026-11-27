@@ -1,0 +1,49 @@
+{
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.windowsQualityUpdateProfile",
+      "id": "f17f8b0f-9e5a-4d3a-ae17-6f8a9c7de001",
+      "displayName": "CVE-2026-0001 patch intent",
+      "description": "Expedite profile the patch-exposure tests read",
+      "createdDateTime": "2026-07-10T11:20:07.1234567Z",
+      "lastModifiedDateTime": "2026-07-10T11:20:07.1234567Z",
+      "roleScopeTagIds": [
+        "0"
+      ],
+      "releaseDateDisplayName": "2026-07-14T00:00:00Z",
+      "deployableContentDisplayName": "Windows 11 Quality Update",
+      "expeditedUpdateSettings": {
+        "@odata.type": "microsoft.graph.expeditedWindowsQualityUpdateSettings",
+        "qualityUpdateRelease": "2026-07-14T00:00:00Z",
+        "daysUntilForcedReboot": 2
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "d4f7b8f6-8b1a-4dc7-aef1-7e8b4e8fd111",
+      "createdDateTime": "2026-07-10T09:00:00.0000000Z",
+      "description": "Rollout ring the patch-exposure tests read",
+      "displayName": "Patch Ring - Priority",
+      "groupTypes": [],
+      "mailEnabled": false,
+      "mailNickname": "patch-ring-priority",
+      "securityEnabled": true,
+      "_members": [
+        "3a1f9e42-77c1-4a55-9e6e-0d3f41c30b01",
+        "9c3f1064-99e3-4c77-b080-2f6053e52d03"
+      ]
+    }
+  ],
+  "assignments": {
+    "f17f8b0f-9e5a-4d3a-ae17-6f8a9c7de001": [
+      {
+        "id": "9f5b4d00-6d8d-4f31-8b6e-df7f123eab12",
+        "target": {
+          "@odata.type": "#microsoft.graph.groupAssignmentTarget",
+          "groupId": "d4f7b8f6-8b1a-4dc7-aef1-7e8b4e8fd111"
+        }
+      }
+    ]
+  }
+}

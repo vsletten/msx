@@ -1,0 +1,55 @@
+{
+  "@odata.context": "https://api.security.microsoft.com/api/$metadata#Collection(microsoft.windowsDefenderATP.api.PublicAssetVulnerabilityDto)",
+  "value": [
+    {
+      "id": "235a2e6278c63fcf85bab9c370396972c58843de-_-CVE-2026-0001-_-microsoft-_-windows_11-_-10.0.26100.4061-_-",
+      "cveId": "CVE-2026-0001",
+      "machineId": "235a2e6278c63fcf85bab9c370396972c58843de",
+      "fixingKbId": "5062553",
+      "productName": "windows_11",
+      "productVendor": "microsoft",
+      "productVersion": "10.0.26100.4061",
+      "severity": "Critical"
+    },
+    {
+      "id": "afb3f807d1a185ac66668f493af028385bfca184-_-CVE-2026-0001-_-microsoft-_-windows_11-_-10.0.26100.4061-_-",
+      "cveId": "CVE-2026-0001",
+      "machineId": "afb3f807d1a185ac66668f493af028385bfca184",
+      "fixingKbId": "5062553",
+      "productName": "windows_11",
+      "productVendor": "microsoft",
+      "productVersion": "10.0.26100.4061",
+      "severity": "Critical"
+    },
+    {
+      "id": "e058770379bc199a9c179ce52a23e16fd44fd2ee-_-CVE-2026-0001-_-microsoft-_-windows_10-_-10.0.19045.5965-_-",
+      "cveId": "CVE-2026-0001",
+      "machineId": "e058770379bc199a9c179ce52a23e16fd44fd2ee",
+      "fixingKbId": "5062553",
+      "productName": "windows_10",
+      "productVendor": "microsoft",
+      "productVersion": "10.0.19045.5965",
+      "severity": "Critical"
+    },
+    {
+      "id": "235a2e6278c63fcf85bab9c370396972c58843de-_-CVE-2026-0002-_-microsoft-_-internet_explorer-_-11.0.26100.1-_-",
+      "cveId": "CVE-2026-0002",
+      "machineId": "235a2e6278c63fcf85bab9c370396972c58843de",
+      "fixingKbId": null,
+      "productName": "internet_explorer",
+      "productVendor": "microsoft",
+      "productVersion": "11.0.26100.1",
+      "severity": "Medium"
+    },
+    {
+      "id": "afb3f807d1a185ac66668f493af028385bfca184-_-CVE-2026-0002-_-microsoft-_-internet_explorer-_-11.0.26100.1-_-",
+      "cveId": "CVE-2026-0002",
+      "machineId": "afb3f807d1a185ac66668f493af028385bfca184",
+      "fixingKbId": null,
+      "productName": "internet_explorer",
+      "productVendor": "microsoft",
+      "productVersion": "11.0.26100.1",
+      "severity": "Medium"
+    }
+  ]
+}

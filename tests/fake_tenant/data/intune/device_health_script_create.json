@@ -1,0 +1,41 @@
+{
+  "request": {
+    "@odata.type": "#microsoft.graph.deviceHealthScript",
+    "publisher": "Publisher value",
+    "version": "Version value",
+    "displayName": "Display Name value",
+    "description": "Description value",
+    "detectionScriptContent": "ZGV0ZWN0aW9uU2NyaXB0Q29udGVudA==",
+    "remediationScriptContent": "cmVtZWRpYXRpb25TY3JpcHRDb250ZW50",
+    "runAsAccount": "user",
+    "enforceSignatureCheck": true,
+    "runAs32Bit": true,
+    "roleScopeTagIds": ["Role Scope Tag Ids value"],
+    "isGlobalScript": true,
+    "highestAvailableVersion": "Highest Available Version value",
+    "deviceHealthScriptType": "managedInstallerScript",
+    "detectionScriptParameters": [],
+    "remediationScriptParameters": []
+  },
+  "response": {
+    "@odata.type": "#microsoft.graph.deviceHealthScript",
+    "id": "bcb60502-0502-bcb6-0205-b6bc0205b6bc",
+    "publisher": "Publisher value",
+    "version": "Version value",
+    "displayName": "Display Name value",
+    "description": "Description value",
+    "detectionScriptContent": "ZGV0ZWN0aW9uU2NyaXB0Q29udGVudA==",
+    "remediationScriptContent": "cmVtZWRpYXRpb25TY3JpcHRDb250ZW50",
+    "createdDateTime": "2017-01-01T00:02:43.5775965-08:00",
+    "lastModifiedDateTime": "2017-01-01T00:00:35.1329464-08:00",
+    "runAsAccount": "user",
+    "enforceSignatureCheck": true,
+    "runAs32Bit": true,
+    "roleScopeTagIds": ["Role Scope Tag Ids value"],
+    "isGlobalScript": true,
+    "highestAvailableVersion": "Highest Available Version value",
+    "deviceHealthScriptType": "managedInstallerScript",
+    "detectionScriptParameters": [],
+    "remediationScriptParameters": []
+  }
+}

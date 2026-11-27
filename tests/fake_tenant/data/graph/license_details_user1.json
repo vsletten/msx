@@ -1,0 +1,56 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('26be570a-ae82-4189-b4e2-a37c6808512d')/licenseDetails",
+  "value": [
+    {
+      "id": "3RnS3Gi8m0u_C0ozp5a-NWAn38eBLPdOtXhbU5K1cd8",
+      "skuId": "c7df2760-2c81-4ef7-b578-5b5392b571df",
+      "skuPartNumber": "ENTERPRISEPREMIUM",
+      "servicePlans": [
+        {
+          "servicePlanId": "cd31b152-6326-4d1b-ae1b-997b625182e6",
+          "servicePlanName": "MIP_S_Exchange",
+          "provisioningStatus": "PendingProvisioning",
+          "appliesTo": "User"
+        },
+        {
+          "servicePlanId": "8e0c0a52-6a6c-4d40-8370-dd62790dcd70",
+          "servicePlanName": "THREAT_INTELLIGENCE",
+          "provisioningStatus": "Success",
+          "appliesTo": "User"
+        },
+        {
+          "servicePlanId": "5dbe027f-2339-4123-9542-606e4d348a72",
+          "servicePlanName": "SHAREPOINTENTERPRISE",
+          "provisioningStatus": "Success",
+          "appliesTo": "User"
+        }
+      ]
+    },
+    {
+      "id": "3RnS3Gi8m0u_C0ozp5a-Ne0iVHIF4g5Aqwo4mdijmMo",
+      "skuId": "061f9ace-7d42-4136-88ac-31dc755f143f",
+      "skuPartNumber": "INTUNE_A",
+      "servicePlans": [
+        {
+          "servicePlanId": "c1ec4a95-1f05-45b3-a911-aa3fa01094f5",
+          "servicePlanName": "INTUNE_A",
+          "provisioningStatus": "Success",
+          "appliesTo": "User"
+        }
+      ]
+    },
+    {
+      "id": "3RnS3Gi8m0u_C0ozp5a-NbI4hWNx2kpgpXNPmVo5xJE",
+      "skuId": "05e9a617-0261-4cee-bb44-138d3ef5d965",
+      "skuPartNumber": "SPE_E3",
+      "servicePlans": [
+        {
+          "servicePlanId": "21b439ba-a0ca-424f-a6cc-52f954a5b111",
+          "servicePlanName": "WIN10_PRO_ENT_SUB",
+          "provisioningStatus": "Success",
+          "appliesTo": "User"
+        }
+      ]
+    }
+  ]
+}

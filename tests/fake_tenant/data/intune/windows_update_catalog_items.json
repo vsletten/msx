@@ -1,0 +1,41 @@
+{
+  "@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/windowsUpdateCatalogItems",
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.windowsQualityUpdateCatalogItem",
+      "id": "9a6b3c1e-0f5d-4c2a-8e7b-2d4f6a8c0e11",
+      "displayName": "2026.07 B SecurityUpdate",
+      "releaseDateTime": "2026-07-14T00:00:00Z",
+      "endOfSupportDate": "2027-07-14T00:00:00Z",
+      "kbArticleId": "5062553",
+      "classification": "security",
+      "qualityUpdateCadence": "monthly",
+      "isExpeditable": true,
+      "productRevisions": []
+    },
+    {
+      "@odata.type": "#microsoft.graph.windowsQualityUpdateCatalogItem",
+      "id": "4e2d8f60-7a1b-4b9c-9d3e-5f7a9b1c3d22",
+      "displayName": "2026.06 B SecurityUpdate",
+      "releaseDateTime": "2026-06-09T00:00:00Z",
+      "endOfSupportDate": "2027-06-09T00:00:00Z",
+      "kbArticleId": "5060842",
+      "classification": "security",
+      "qualityUpdateCadence": "monthly",
+      "isExpeditable": true,
+      "productRevisions": []
+    },
+    {
+      "@odata.type": "#microsoft.graph.windowsQualityUpdateCatalogItem",
+      "id": "c1f3a5e7-9b2d-4f6a-8c0e-1a3c5e7f9b33",
+      "displayName": "2026.07 D NonSecurityUpdate",
+      "releaseDateTime": "2026-07-22T00:00:00Z",
+      "endOfSupportDate": "2027-07-22T00:00:00Z",
+      "kbArticleId": "5062660",
+      "classification": "nonSecurity",
+      "qualityUpdateCadence": "monthly",
+      "isExpeditable": false,
+      "productRevisions": []
+    }
+  ]
+}

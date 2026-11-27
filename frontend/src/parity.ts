@@ -1,0 +1,15 @@
+export const SERVED_PARITY_INVENTORY = [
+  { servedView: "diagnose", reactRoute: "#/scenarios/diagnose", capabilities: ["select user", "diagnose", "compliance rescue → plan record"], tests: ["App.parity.test.tsx", "views/DiagnoseView.test.tsx"] },
+  { servedView: "remediate", reactRoute: "#/scenarios/remediate", capabilities: ["select CVE", "health-gated rules/TypeSafe/Ollama/Anthropic judgment", "create vulnerability plan → plan record"], tests: ["App.parity.test.tsx", "views/JudgmentOptions.test.tsx"] },
+  { servedView: "fix-packs", reactRoute: "#/scenarios/fix-packs", capabilities: ["select device and symptom", "attest preconditions", "health-gated TypeSafe judgment", "create remediation-dispatch plan → plan record"], tests: ["App.parity.test.tsx", "views/JudgmentOptions.test.tsx"] },
+  { servedView: "schedules", reactRoute: "#/schedules", capabilities: ["list and select", "create and run", "pause/resume", "remove", "inspect runs", "cancel waiting run", "open plan"], tests: ["views/SchedulesView.test.tsx"] },
+  { servedView: "monitor", reactRoute: "#/scenarios/monitor", capabilities: ["configure notification channels", "inspect outbox"], tests: ["views/MonitorView.test.tsx"] },
+  { servedView: "provision", reactRoute: "#/scenarios/provision", capabilities: ["list deployments", "diagnose or verify deployment"], tests: ["App.portal.test.tsx"] },
+  { servedView: "fleet", reactRoute: "#/scenarios/fleet", capabilities: ["run posture brief", "run change brief", "save snapshot", "choose notification cadence"], tests: ["App.portal.test.tsx"] },
+  { servedView: "leaver", reactRoute: "#/scenarios/leaver", capabilities: ["select leaver", "run assurance", "choose notification cadence", "inspect receipts"], tests: ["views/LeaverView.test.tsx"] },
+  { servedView: "watchdog", reactRoute: "#/scenarios/watchdog", capabilities: ["choose date and horizon", "choose notification cadence", "run watchdog", "inspect renewal runbook and receipts"], tests: ["App.portal.test.tsx"] },
+  { servedView: "catalog", reactRoute: "#/catalog", capabilities: ["load typed catalog", "open mapped live scenario"], tests: ["App.portal.test.tsx"] },
+  { servedView: "patch-intelligence", reactRoute: "#/scenarios/patch-intelligence", capabilities: ["load options and history", "run exposure brief", "switch history", "open governed remediation"], tests: ["views/PatchExposureView.test.tsx"] },
+  { servedView: "gates", reactRoute: "#/gates", capabilities: ["load active policy", "inspect policy summary and provenance", "replay the tenant's CVEs", "compile unsigned draft", "review mappings and replay", "sign and activate", "discard draft"], tests: ["views/GatesView.test.tsx"] },
+  { servedView: "audit", reactRoute: "#/plans", capabilities: ["list plans", "open deep-linked plan record", "approve", "approve disruptive step", "execute", "verify", "reject", "inspect gates/receipts/history", "export record"], tests: ["views/PlanRecordView.test.tsx", "App.portal.test.tsx"] },
+] as const;

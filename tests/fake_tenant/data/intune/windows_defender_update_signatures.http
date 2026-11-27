@@ -1,0 +1,3 @@
+POST https://graph.microsoft.com/v1.0/deviceManagement/managedDevices/{managedDeviceId}/windowsDefenderUpdateSignatures
+
+HTTP/1.1 204 No Content

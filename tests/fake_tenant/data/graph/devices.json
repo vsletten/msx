@@ -1,0 +1,38 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#devices",
+  "value": [
+    {
+      "id": "c5d0b8a1-4e2f-4a7b-9c31-6d8e2f0a1b01",
+      "accountEnabled": true,
+      "deviceId": "3a1f9e42-77c1-4a55-9e6e-0d3f41c30b01",
+      "displayName": "DEVICE-01",
+      "operatingSystem": "Windows",
+      "operatingSystemVersion": "10.0.26100.4349",
+      "trustType": "AzureAd",
+      "isCompliant": false,
+      "isManaged": true
+    },
+    {
+      "id": "d6e1c9b2-5f30-4b8c-8d42-7e9f3a1b2c02",
+      "accountEnabled": true,
+      "deviceId": "8b2e0f53-88d2-4b66-af7f-1e4f52d41c02",
+      "displayName": "DEVICE-02",
+      "operatingSystem": "Windows",
+      "operatingSystemVersion": "10.0.26100.4349",
+      "trustType": "AzureAd",
+      "isCompliant": true,
+      "isManaged": true
+    },
+    {
+      "id": "e7f2dac3-6041-4c9d-9e53-8fa04b2c3d03",
+      "accountEnabled": true,
+      "deviceId": "9c3f1064-99e3-4c77-b080-2f6053e52d03",
+      "displayName": "DEVICE-03",
+      "operatingSystem": "Windows",
+      "operatingSystemVersion": "10.0.19045.4651",
+      "trustType": "AzureAd",
+      "isCompliant": true,
+      "isManaged": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://graph.microsoft.com/beta/deviceManagement/managedDevices/{managedDeviceId}/initiateOnDemandProactiveRemediation",
+    "payload": {
+      "scriptPolicyId": "Script Policy Id value"
+    }
+  },
+  "response": {
+    "status": 204,
+    "body": null
+  }
+}

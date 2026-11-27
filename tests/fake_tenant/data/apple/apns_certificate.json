@@ -1,0 +1,9 @@
+{
+  "id": "apns-cert-contoso",
+  "appleIdentifier": "mdm-admins@contoso.example",
+  "topicIdentifier": "com.apple.mgmt.External.4f03f746-0db9-4a28-bf4b-e8de9fe0d166",
+  "lastModifiedDateTime": "2025-07-20T15:30:00Z",
+  "expirationDateTime": "2026-07-20T15:30:00Z",
+  "certificateUploadStatus": "active",
+  "certificateSerialNumber": "5A79D02F189C4B76"
+}

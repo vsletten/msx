@@ -1,0 +1,20 @@
+{
+  "name": "msx-operator",
+  "displayName": "M365 Operations Agent",
+  "version": "0.2.0",
+  "description": "Guarded Microsoft 365 operations workflows on your connected tenant, with evidence receipts.",
+  "author": {
+    "name": "Victor Sletten"
+  },
+  "repository": "https://github.com/vsletten/msx",
+  "homepage": "https://github.com/vsletten/msx#readme",
+  "license": "Apache-2.0",
+  "keywords": [
+    "microsoft-365",
+    "operations",
+    "mcp",
+    "guarded-automation"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

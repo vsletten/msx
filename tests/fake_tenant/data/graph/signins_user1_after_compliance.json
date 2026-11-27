@@ -1,0 +1,59 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#auditLogs/signIns",
+  "value": [
+    {
+      "id": "88fc76ad-8523-4017-d084-bb7c97bd0300",
+      "createdDateTime": "2026-08-04T14:01:00Z",
+      "userDisplayName": "User One",
+      "userPrincipalName": "user1@contoso.example",
+      "userId": "26be570a-ae82-4189-b4e2-a37c6808512d",
+      "appId": "de8bc8b5-d9f9-48b1-a8ad-b748da725064",
+      "appDisplayName": "Microsoft Teams",
+      "ipAddress": "131.107.159.37",
+      "clientAppUsed": "Browser",
+      "correlationId": "c45f5bee-5860-4832-928f-3133e22ae003",
+      "conditionalAccessStatus": "success",
+      "isInteractive": true,
+      "riskDetail": "none",
+      "riskLevelAggregated": "none",
+      "riskLevelDuringSignIn": "none",
+      "riskState": "none",
+      "riskEventTypes": [],
+      "resourceDisplayName": "Microsoft Graph",
+      "resourceId": "00000003-0000-0000-c000-000000000000",
+      "status": {
+        "errorCode": 0,
+        "failureReason": null,
+        "additionalDetails": null
+      },
+      "deviceDetail": {
+        "deviceId": "3a1f9e42-77c1-4a55-9e6e-0d3f41c30b01",
+        "displayName": "DEVICE-01",
+        "operatingSystem": "Windows 11",
+        "browser": "Edge 138.0.361",
+        "isCompliant": true,
+        "isManaged": true,
+        "trustType": "Azure AD joined"
+      },
+      "location": {
+        "city": "Redmond",
+        "state": "Washington",
+        "countryOrRegion": "US",
+        "geoCoordinates": {
+          "altitude": null,
+          "latitude": 47.68050003051758,
+          "longitude": -122.12094116210938
+        }
+      },
+      "appliedConditionalAccessPolicies": [
+        {
+          "id": "de7e60eb-ed89-4d73-8205-2227def6b7c9",
+          "displayName": "Require compliant device for Microsoft 365",
+          "enforcedGrantControls": ["Require device to be marked as compliant"],
+          "enforcedSessionControls": [],
+          "result": "success"
+        }
+      ]
+    }
+  ]
+}

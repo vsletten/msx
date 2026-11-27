@@ -1,0 +1,91 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  plugin-manifests:
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Sync environment
+        run: uv sync --frozen
+      - name: Validate Agent Plugins manifests against vendored schemas
+        run: uv run python scripts/validate_agent_plugin.py
+
+  test:
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
+    services:
+      postgres:
+        image: public.ecr.aws/docker/library/postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      MSX_TEST_PG_URL: postgresql://postgres@127.0.0.1:5432/postgres
+      UV_PYTHON: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Sync environment
+        run: uv sync --frozen
+      - name: Verify dependency and license inventory
+        run: make dependency-audit
+      - name: Build packaged React portal
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend run build
+          uv build --wheel
+      - name: Installed wheel portal smoke
+        run: make installed-wheel-smoke
+      - name: Lint
+        run: uv run ruff check .
+      - name: Tests
+        run: uv run pytest -q
+      - name: Tests against Postgres
+        run: MSX_TEST_BACKEND=pg uv run pytest -q
+      - name: Installed wheel MCP smoke
+        run: |
+          proof=$(mktemp -d)
+          uv build --wheel --out-dir "$proof/dist"
+          export UV_TOOL_DIR="$proof/tools"
+          export UV_TOOL_BIN_DIR="$proof/bin"
+          uv tool install "$proof"/dist/msx_agent-0.2.0-*.whl
+          export PATH="$UV_TOOL_BIN_DIR:$PATH"
+          command -v msx
+          cp scripts/mcp_stdio_smoke.py "$proof/mcp_stdio_smoke.py"
+          cd "$proof"
+          unset MSX_STATE MSX_PORTAL_DATA PYTHONPATH
+          export XDG_STATE_HOME="$proof/state"
+          uv run --no-project --with 'mcp>=1.26,<2' \
+            python mcp_stdio_smoke.py --command "$UV_TOOL_BIN_DIR/msx"
+      - name: Frontend parity checks
+        run: |
+          cd frontend
+          npm run typecheck
+          npm run lint
+          npm run test
+          npm run build
+      - name: Portal smoke (backend boots, health responds)
+        run: |
+          uv run python -c "from fastapi.testclient import TestClient; from msx_agent.portal.app import create_app; \
+          c = TestClient(create_app()); assert c.get('/api/health').json()['status'] == 'ok'; \
+          assert c.get('/').status_code == 200; print('portal ok')"

@@ -1,0 +1,30 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#deviceManagement/managedDevices",
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.managedDevice",
+      "id": "af8cbf89-1b28-457f-a586-727c79620305",
+      "userId": "5adf7a74-9fc1-4f7a-97df-20a184d83211",
+      "deviceName": "DEVICE-04",
+      "managedDeviceOwnerType": "company",
+      "enrolledDateTime": "2025-10-02T15:21:32Z",
+      "lastSyncDateTime": "2026-07-20T11:42:00Z",
+      "operatingSystem": "Windows",
+      "complianceState": "compliant",
+      "managementAgent": "mdm",
+      "osVersion": "10.0.26100.4349",
+      "easActivated": true,
+      "azureADRegistered": true,
+      "deviceEnrollmentType": "userEnrollment",
+      "emailAddress": "user3@contoso.example",
+      "azureADDeviceId": "a6d8f526-c89d-4484-a577-795a03790306",
+      "deviceRegistrationState": "registered",
+      "userPrincipalName": "user3@contoso.example",
+      "model": "Surface Laptop 7",
+      "manufacturer": "Microsoft Corporation",
+      "serialNumber": "0192837465",
+      "userDisplayName": "User Three",
+      "managedDeviceName": "jamie_Windows_10/2/2025_3:21 PM"
+    }
+  ]
+}

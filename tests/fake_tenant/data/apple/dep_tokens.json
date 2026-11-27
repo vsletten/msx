@@ -1,0 +1,24 @@
+{
+  "value": [
+    {
+      "id": "dep-token-production",
+      "appleIdentifier": "apple-admins@contoso.example",
+      "tokenExpirationDateTime": "2026-08-27T12:00:00Z",
+      "tokenName": "Contoso Production ADE",
+      "tokenType": "dep",
+      "syncedDeviceCount": 126,
+      "lastSuccessfulSyncDateTime": "2026-07-13T10:00:00Z",
+      "lastSyncErrorCode": 0
+    },
+    {
+      "id": "dep-token-training",
+      "appleIdentifier": "training-admins@contoso.example",
+      "tokenExpirationDateTime": "2027-07-13T12:00:00Z",
+      "tokenName": "Contoso Training ASM",
+      "tokenType": "appleSchoolManager",
+      "syncedDeviceCount": 18,
+      "lastSuccessfulSyncDateTime": "2026-07-13T10:15:00Z",
+      "lastSyncErrorCode": 0
+    }
+  ]
+}

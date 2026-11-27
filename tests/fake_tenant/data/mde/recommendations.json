@@ -1,0 +1,63 @@
+{
+  "@odata.context": "https://api.security.microsoft.com/api/$metadata#Recommendations",
+  "value": [
+    {
+      "id": "va-_-contoso-_-telemetry-agent",
+      "productName": "telemetry-agent",
+      "recommendationName": "Deploy security update for critical telemetry component",
+      "weaknesses": 4,
+      "vendor": "contoso",
+      "recommendedVersion": "24.7.1",
+      "recommendedVendor": "",
+      "recommendedProgram": "",
+      "recommendationCategory": "Application",
+      "subCategory": "",
+      "severityScore": 10,
+      "publicExploit": true,
+      "activeAlert": true,
+      "associatedThreats": [],
+      "remediationType": "Update",
+      "status": "Active",
+      "configScoreImpact": 0,
+      "exposureImpact": 2.75,
+      "totalMachineCount": 3,
+      "exposedMachinesCount": 3,
+      "nonProductivityImpactedAssets": 0,
+      "relatedComponent": "Telemetry Agent",
+      "hasUnpatchableCve": false,
+      "exposedCriticalDevices": 1,
+      "tags": [
+        "internetFacing"
+      ]
+    },
+    {
+      "id": "scid-91",
+      "productName": "windows_11",
+      "recommendationName": "Reinforce medium-risk legacy network service",
+      "weaknesses": 1,
+      "vendor": "contoso",
+      "recommendedVersion": "",
+      "recommendedVendor": "",
+      "recommendedProgram": "",
+      "recommendationCategory": "SecurityConfiguration",
+      "subCategory": "Network",
+      "severityScore": 3,
+      "publicExploit": false,
+      "activeAlert": false,
+      "associatedThreats": [],
+      "remediationType": "ConfigurationChange",
+      "status": "Active",
+      "configScoreImpact": 0.2,
+      "exposureImpact": 0.15,
+      "totalMachineCount": 3,
+      "exposedMachinesCount": 2,
+      "nonProductivityImpactedAssets": 0,
+      "relatedComponent": "Windows 11",
+      "hasUnpatchableCve": false,
+      "exposedCriticalDevices": 0,
+      "tags": [
+        "internal"
+      ]
+    }
+  ]
+}

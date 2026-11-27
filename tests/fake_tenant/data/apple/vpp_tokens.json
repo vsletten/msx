@@ -1,0 +1,30 @@
+{
+  "value": [
+    {
+      "id": "vpp-token-operations",
+      "organizationName": "Contoso Operations",
+      "appleId": "apple-admins@contoso.example",
+      "expirationDateTime": "2026-07-23T12:00:00Z",
+      "lastSyncDateTime": "2026-07-13T08:30:00Z",
+      "state": "valid",
+      "lastSyncStatus": "completed",
+      "vppTokenAccountType": "business",
+      "automaticallyUpdateApps": true,
+      "countryOrRegion": "US",
+      "lastAppCount": 42
+    },
+    {
+      "id": "vpp-token-education",
+      "organizationName": "Contoso Training",
+      "appleId": "training-admins@contoso.example",
+      "expirationDateTime": "2027-07-13T12:00:00Z",
+      "lastSyncDateTime": "2026-07-13T09:00:00Z",
+      "state": "valid",
+      "lastSyncStatus": "completed",
+      "vppTokenAccountType": "education",
+      "automaticallyUpdateApps": false,
+      "countryOrRegion": "US",
+      "lastAppCount": 8
+    }
+  ]
+}

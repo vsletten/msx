@@ -1,0 +1,15 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#deviceManagement/deviceConfigurations/$entity",
+  "@odata.type": "#microsoft.graph.windowsUpdateForBusinessConfiguration",
+  "id": "ring-quality-production",
+  "displayName": "Contoso quality ring",
+  "description": "Production Windows quality update ring",
+  "qualityUpdatesPaused": false,
+  "qualityUpdatesWillBeRolledBack": false,
+  "featureUpdatesPaused": false,
+  "featureUpdatesWillBeRolledBack": false,
+  "featureUpdatesRollbackWindowInDays": 30,
+  "deadlineForQualityUpdatesInDays": 2,
+  "deadlineGracePeriodInDays": 1,
+  "postponeRebootUntilAfterDeadline": false
+}

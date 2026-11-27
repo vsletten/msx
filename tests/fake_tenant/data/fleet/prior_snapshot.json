@@ -1,0 +1,30 @@
+{
+  "headline": "1 detected app needed review.",
+  "findings": [
+    {
+      "area": "apps",
+      "severity": "medium",
+      "headline": "1 retired remote access app found",
+      "detail": "The prior inventory contained Contoso Retired Remote Access 3.1 on 1 device.",
+      "receipts": [
+        {
+          "claim": "Prior Intune discovered-app inventory entry",
+          "call": {
+            "method": "GET",
+            "url": "https://graph.microsoft.com/v1.0/deviceManagement/detectedApps"
+          },
+          "evidence": {
+            "id": "08929d8e-246c-4a91-9234-5c1df5e90388",
+            "displayName": "Contoso Retired Remote Access",
+            "version": "3.1",
+            "sizeInByte": 41943040,
+            "deviceCount": 1,
+            "publisher": "Contoso Software Ltd.",
+            "platform": "windows"
+          },
+          "source": "https://learn.microsoft.com/graph/api/resources/intune-devices-detectedapp?view=graph-rest-1.0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identityProtection/riskyUsers",
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.riskyUser",
+      "id": "26be570a-ae82-4189-b4e2-a37c6808512d",
+      "isDeleted": false,
+      "isProcessing": false,
+      "riskLastUpdatedDateTime": "2026-07-01T04:10:00Z",
+      "riskLevel": "none",
+      "riskState": "none",
+      "riskDetail": "none",
+      "userDisplayName": "User One",
+      "userPrincipalName": "user1@contoso.example"
+    }
+  ]
+}

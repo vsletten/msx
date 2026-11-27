@@ -1,0 +1,1 @@
+We expedite anything Critical and anything with a public exploit. High severity is expedited only when more than 10 of our devices are exposed or when any exposed device belongs to the finance department. Never expedite more than 50 devices in one ring. Medium and below wait for the regular ring. If the agent is not confident, ask us.

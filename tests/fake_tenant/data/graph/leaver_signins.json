@@ -1,0 +1,43 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#auditLogs/signIns",
+  "value": [
+    {
+      "id": "27cd8aa5-b880-49ca-bf41-bd65be320301",
+      "createdDateTime": "2026-06-30T14:22:35Z",
+      "userDisplayName": "User Three",
+      "userPrincipalName": "user3@contoso.example",
+      "userId": "5adf7a74-9fc1-4f7a-97df-20a184d83211",
+      "appId": "de8bc8b5-d9f9-48b1-a8ad-b748da725064",
+      "appDisplayName": "Microsoft Teams",
+      "ipAddress": "131.107.159.37",
+      "clientAppUsed": "Browser",
+      "correlationId": "219cda87-832e-4c28-8842-0d9aef740302",
+      "conditionalAccessStatus": "success",
+      "isInteractive": true,
+      "status": {
+        "errorCode": 0,
+        "failureReason": null,
+        "additionalDetails": null
+      }
+    },
+    {
+      "id": "bcd5f1ad-d756-46eb-ac65-99a8ab530303",
+      "createdDateTime": "2026-06-25T09:15:00Z",
+      "userDisplayName": "User Four",
+      "userPrincipalName": "user4@contoso.example",
+      "userId": "7c5b210d-c56a-468f-9f87-b3e85a8af222",
+      "appId": "de8bc8b5-d9f9-48b1-a8ad-b748da725064",
+      "appDisplayName": "Microsoft Teams",
+      "ipAddress": "131.107.159.40",
+      "clientAppUsed": "Browser",
+      "correlationId": "73098c9d-1ee5-4114-bb8f-f21e61eb0304",
+      "conditionalAccessStatus": "success",
+      "isInteractive": true,
+      "status": {
+        "errorCode": 0,
+        "failureReason": null,
+        "additionalDetails": null
+      }
+    }
+  ]
+}

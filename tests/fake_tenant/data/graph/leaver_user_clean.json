@@ -1,0 +1,9 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users/$entity",
+  "id": "7c5b210d-c56a-468f-9f87-b3e85a8af222",
+  "displayName": "User Four",
+  "userPrincipalName": "user4@contoso.example",
+  "accountEnabled": false,
+  "employeeLeaveDateTime": "2026-07-01T16:00:00Z",
+  "signInSessionsValidFromDateTime": "2026-07-01T16:05:00Z"
+}

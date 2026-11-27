@@ -1,0 +1,105 @@
+{
+  "scenario_id": "vuln-remediation",
+  "version": 2,
+  "status": "active",
+  "hard_gates": [
+    {
+      "id": "broad-tenant-change-window",
+      "field": "devices.count",
+      "op": "gt",
+      "value": 2,
+      "effect": "force_wait",
+      "message": "More than two exposed tenant devices require an operator-reviewed change window before expedite."
+    }
+  ],
+  "judgments": [
+    {
+      "id": "action",
+      "primitive": "choice",
+      "instructions": "Choose whether the tenant should expedite this Windows quality update or wait for the regular update ring. Apply the supplied policy to the evidence in `state`.",
+      "criteria": {
+        "expedite": "Severity is Critical or High, or public exploit, verified exploit, or exploit-kit evidence shows exploit activity. An unusually broad tenant exposure may justify expedite in an otherwise ambiguous middle case.",
+        "wait": "Severity is below High and there is no exploit activity, without enough broad tenant exposure to justify disruption. Expedites can force reboots and should not be spent on routine vulnerabilities."
+      },
+      "target_choice": "expedite",
+      "state_paths": [
+        "cve.id",
+        "vulnerability.severity",
+        "vulnerability.cvss_v3",
+        "vulnerability.public_exploit",
+        "vulnerability.exploit_verified",
+        "vulnerability.exploit_in_kit",
+        "vulnerability.exposed_machines_global",
+        "devices.count",
+        "devices.names"
+      ]
+    },
+    {
+      "id": "exploit_active",
+      "primitive": "noul",
+      "instructions": "Premise: exploit activity is active when any supplied public-exploit, verified-exploit, or exploit-kit evidence is true. Does the evidence satisfy that premise?",
+      "criteria": {
+        "true": "At least one supplied exploit-activity field is true.",
+        "false": "All supplied exploit-activity fields are false."
+      },
+      "state_paths": [
+        "vulnerability.public_exploit",
+        "vulnerability.exploit_verified",
+        "vulnerability.exploit_in_kit"
+      ]
+    },
+    {
+      "id": "severity_warrants_expedite",
+      "primitive": "noul",
+      "instructions": "Premise: Critical or High vulnerability severity warrants an expedited update. Does the supplied severity satisfy that premise?",
+      "criteria": {
+        "true": "Severity is Critical or High.",
+        "false": "Severity is Medium, Low, Informational, or otherwise below High."
+      },
+      "state_paths": [
+        "vulnerability.severity"
+      ]
+    },
+    {
+      "id": "exposure_broad",
+      "primitive": "noul",
+      "instructions": "Premise: tenant exposure is broad enough to materially increase operational risk. Judge that premise from the supplied tenant device count, device names, and global exposed-machine count; do not infer devices absent from the state.",
+      "criteria": {
+        "true": "The supplied tenant exposure is broad enough to materially increase risk.",
+        "false": "The supplied tenant exposure is narrow or absent."
+      },
+      "state_paths": [
+        "devices.count",
+        "devices.names",
+        "vulnerability.exposed_machines_global"
+      ]
+    },
+    {
+      "id": "customer_facing_systems",
+      "primitive": "noul",
+      "instructions": "Premise: the named tenant devices appear to support customer-facing services whose disruption needs operator review. Does the supplied device-name evidence support that premise?",
+      "criteria": {
+        "true": "The supplied device names clearly identify customer-facing systems.",
+        "false": "The supplied device names do not establish that the systems are customer-facing."
+      },
+      "state_paths": [
+        "devices.names"
+      ],
+      "weight": 2
+    }
+  ],
+  "composition": {
+    "kind": "weighted",
+    "threshold": 0.8
+  },
+  "thresholds": {
+    "act": 0.9,
+    "confirm": 0.8
+  },
+  "provenance": {
+    "source_prose": "Illustrative customer-owned policy for stricter vulnerability-remediation change control.",
+    "compiled_by": "Operations engineering",
+    "reviewed_by": "Change advisory board",
+    "reviewed_at": "2026-09-22T12:00:00Z"
+  }
+}

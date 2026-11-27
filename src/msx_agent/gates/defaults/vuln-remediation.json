@@ -1,0 +1,73 @@
+{
+  "scenario_id": "vuln-remediation",
+  "version": 1,
+  "status": "active",
+  "hard_gates": [
+    {
+      "id": "severity-critical-or-high",
+      "field": "vulnerability.severity",
+      "op": "in",
+      "value": ["Critical", "High"],
+      "effect": "force_expedite",
+      "message": "Critical or High severity expedites."
+    },
+    {
+      "id": "public-exploit",
+      "field": "vulnerability.public_exploit",
+      "op": "eq",
+      "value": true,
+      "effect": "force_expedite",
+      "message": "A public exploit is exploit activity, which expedites."
+    },
+    {
+      "id": "exploit-verified",
+      "field": "vulnerability.exploit_verified",
+      "op": "eq",
+      "value": true,
+      "effect": "force_expedite",
+      "message": "A verified exploit is exploit activity, which expedites."
+    },
+    {
+      "id": "exploit-in-kit",
+      "field": "vulnerability.exploit_in_kit",
+      "op": "eq",
+      "value": true,
+      "effect": "force_expedite",
+      "message": "An exploit in an exploit kit is exploit activity, which expedites."
+    }
+  ],
+  "judgments": [
+    {
+      "id": "action",
+      "primitive": "choice",
+      "instructions": "This vulnerability is below High severity and shows no exploit activity, so only the breadth of tenant exposure can justify an expedite. Choose whether the tenant should expedite this Windows quality update or wait for the regular update ring. Judge from the supplied tenant device count, device names, and global exposed-machine count; do not infer devices absent from the state.",
+      "criteria": {
+        "expedite": "The tenant exposure is unusually broad, enough to justify the disruption of an expedited update.",
+        "wait": "The tenant exposure is not broad enough to justify disruption. Expedites can force reboots and should not be spent on routine vulnerabilities."
+      },
+      "target_choice": "expedite",
+      "state_paths": [
+        "cve.id",
+        "vulnerability.severity",
+        "vulnerability.cvss_v3",
+        "vulnerability.exposed_machines_global",
+        "devices.count",
+        "devices.names"
+      ]
+    }
+  ],
+  "composition": {
+    "kind": "all_of",
+    "decision_gate": "action"
+  },
+  "thresholds": {
+    "act": 0.9,
+    "confirm": 0.75
+  },
+  "provenance": {
+    "source_prose": null,
+    "compiled_by": "msx-agent shipped default",
+    "reviewed_by": null,
+    "reviewed_at": null
+  }
+}

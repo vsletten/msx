@@ -1,0 +1,99 @@
+{
+  "@odata.context": "https://api.security.microsoft.com/api/$metadata#Collection(contoso.windowsDefenderATP.api.AssetSoftware)",
+  "value": [
+    {
+      "deviceId": "235a2e6278c63fcf85bab9c370396972c58843de",
+      "rbacGroupName": "Workstations",
+      "deviceName": "device-01.contoso.example",
+      "osPlatform": "Windows11",
+      "softwareVendor": "microsoft",
+      "softwareName": "windows_11",
+      "softwareVersion": "10.0.26100.1",
+      "numberOfWeaknesses": 12,
+      "diskPaths": [],
+      "registryPaths": [],
+      "softwareFirstSeenTimestamp": "2026-06-01 09:00:00",
+      "endOfSupportStatus": "None",
+      "endOfSupportDate": null
+    },
+    {
+      "deviceId": "afb3f807d1a185ac66668f493af028385bfca184",
+      "rbacGroupName": "Workstations",
+      "deviceName": "device-02.contoso.example",
+      "osPlatform": "Windows11",
+      "softwareVendor": "microsoft",
+      "softwareName": "windows_11",
+      "softwareVersion": "10.0.26100.1",
+      "numberOfWeaknesses": 12,
+      "diskPaths": [],
+      "registryPaths": [],
+      "softwareFirstSeenTimestamp": "2026-06-01 09:00:00",
+      "endOfSupportStatus": "None",
+      "endOfSupportDate": null
+    },
+    {
+      "deviceId": "e058770379bc199a9c179ce52a23e16fd44fd2ee",
+      "rbacGroupName": "Workstations",
+      "deviceName": "device-03.contoso.example",
+      "osPlatform": "Windows10",
+      "softwareVendor": "microsoft",
+      "softwareName": "windows_11",
+      "softwareVersion": "10.0.26100.1",
+      "numberOfWeaknesses": 12,
+      "diskPaths": [],
+      "registryPaths": [],
+      "softwareFirstSeenTimestamp": "2026-06-01 09:00:00",
+      "endOfSupportStatus": "None",
+      "endOfSupportDate": null
+    },
+    {
+      "deviceId": "235a2e6278c63fcf85bab9c370396972c58843de",
+      "rbacGroupName": "Workstations",
+      "deviceName": "device-01.contoso.example",
+      "osPlatform": "Windows11",
+      "softwareVendor": "contoso",
+      "softwareName": "legacy_browser",
+      "softwareVersion": "92.0.4515.107",
+      "numberOfWeaknesses": 4,
+      "diskPaths": [
+        "C:\\Program Files\\Contoso\\Legacy Browser\\browser.exe"
+      ],
+      "registryPaths": [],
+      "softwareFirstSeenTimestamp": "2026-06-01 09:00:00",
+      "endOfSupportStatus": "EOS Version",
+      "endOfSupportDate": "2026-03-31T00:00:00+00:00"
+    },
+    {
+      "deviceId": "afb3f807d1a185ac66668f493af028385bfca184",
+      "rbacGroupName": "Workstations",
+      "deviceName": "device-02.contoso.example",
+      "osPlatform": "Windows11",
+      "softwareVendor": "contoso",
+      "softwareName": "legacy_browser",
+      "softwareVersion": "92.0.4515.107",
+      "numberOfWeaknesses": 4,
+      "diskPaths": [
+        "C:\\Program Files\\Contoso\\Legacy Browser\\browser.exe"
+      ],
+      "registryPaths": [],
+      "softwareFirstSeenTimestamp": "2026-06-01 09:00:00",
+      "endOfSupportStatus": "EOS Version",
+      "endOfSupportDate": "2026-03-31T00:00:00+00:00"
+    },
+    {
+      "deviceId": "e058770379bc199a9c179ce52a23e16fd44fd2ee",
+      "rbacGroupName": "Workstations",
+      "deviceName": "device-03.contoso.example",
+      "osPlatform": "Windows10",
+      "softwareVendor": "contoso",
+      "softwareName": "support_tool",
+      "softwareVersion": "5.2.1",
+      "numberOfWeaknesses": 0,
+      "diskPaths": [],
+      "registryPaths": [],
+      "softwareFirstSeenTimestamp": "2026-06-01 09:00:00",
+      "endOfSupportStatus": "None",
+      "endOfSupportDate": null
+    }
+  ]
+}

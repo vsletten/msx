@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "msx-agent",
+  "description": "M365 Operations Agent plugins for Microsoft 365 operations workflows",
+  "owner": {
+    "name": "Victor Sletten"
+  },
+  "plugins": [
+    {
+      "name": "msx-operator",
+      "description": "M365 Operations Agent — guarded operational workflows on your connected tenant",
+      "source": "./",
+      "version": "0.2.0",
+      "category": "productivity",
+      "tags": [
+        "microsoft-365",
+        "operations",
+        "mcp"
+      ]
+    }
+  ]
+}

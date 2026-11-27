@@ -1,0 +1,59 @@
+{
+  "@odata.context": "https://api.security.microsoft.com/api/$metadata#Machines",
+  "value": [
+    {
+      "id": "235a2e6278c63fcf85bab9c370396972c58843de",
+      "computerDnsName": "device-01.contoso.example",
+      "firstSeen": "2025-11-02T08:02:14.1253097Z",
+      "lastSeen": "2026-07-10T02:07:12.4188162Z",
+      "osPlatform": "Windows11",
+      "version": "24H2",
+      "osBuild": 26100,
+      "lastIpAddress": "10.209.67.177",
+      "lastExternalIpAddress": "131.107.159.37",
+      "healthStatus": "Active",
+      "rbacGroupName": "Workstations",
+      "rbacGroupId": 140,
+      "riskScore": "Medium",
+      "exposureLevel": "High",
+      "aadDeviceId": "3a1f9e42-77c1-4a55-9e6e-0d3f41c30b01",
+      "machineTags": []
+    },
+    {
+      "id": "afb3f807d1a185ac66668f493af028385bfca184",
+      "computerDnsName": "device-02.contoso.example",
+      "firstSeen": "2025-10-15T09:22:01.0000000Z",
+      "lastSeen": "2026-07-10T01:44:03.0000000Z",
+      "osPlatform": "Windows11",
+      "version": "24H2",
+      "osBuild": 26100,
+      "lastIpAddress": "10.209.67.201",
+      "lastExternalIpAddress": "131.107.159.40",
+      "healthStatus": "Active",
+      "rbacGroupName": "Workstations",
+      "rbacGroupId": 140,
+      "riskScore": "Low",
+      "exposureLevel": "High",
+      "aadDeviceId": "8b2e0f53-88d2-4b66-af7f-1e4f52d41c02",
+      "machineTags": []
+    },
+    {
+      "id": "e058770379bc199a9c179ce52a23e16fd44fd2ee",
+      "computerDnsName": "device-03.contoso.example",
+      "firstSeen": "2025-09-20T07:31:44.0000000Z",
+      "lastSeen": "2026-07-10T01:12:59.0000000Z",
+      "osPlatform": "Windows10",
+      "version": "22H2",
+      "osBuild": 19045,
+      "lastIpAddress": "10.209.67.215",
+      "lastExternalIpAddress": "131.107.159.44",
+      "healthStatus": "Active",
+      "rbacGroupName": "Workstations",
+      "rbacGroupId": 140,
+      "riskScore": "Low",
+      "exposureLevel": "High",
+      "aadDeviceId": "9c3f1064-99e3-4c77-b080-2f6053e52d03",
+      "machineTags": []
+    }
+  ]
+}

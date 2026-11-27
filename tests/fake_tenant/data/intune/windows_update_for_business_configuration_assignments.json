@@ -1,0 +1,11 @@
+{
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.deviceConfigurationAssignment",
+      "id": "a11d3f50-a11d-3f50-a11d-3f50a11d3f50",
+      "target": {
+        "@odata.type": "#microsoft.graph.allDevicesAssignmentTarget"
+      }
+    }
+  ]
+}
