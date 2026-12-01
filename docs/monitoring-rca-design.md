@@ -21,9 +21,8 @@ same edge: it reads across the silos on the customer's own consented APIs and
 does the intersection reasoning no single product console does. And it passes
 the pillar law: troubleshooting has **daily operational cadence**.
 
-Positioning note: this is customer **self-help** for operations — "resolve it
-now instead of waiting in the queue" — never a support-org replacement pitch
-and never a security console.
+Scope note: this is operator **self-help** for endpoint and identity operations —
+"resolve it now instead of waiting in the queue" — and not a security console.
 
 ## Three capabilities
 

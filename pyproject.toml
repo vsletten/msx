@@ -4,7 +4,7 @@ version = "0.2.0"
 description = "Endpoint & identity operations agent for the Microsoft 365 tenant it is connected to"
 readme = "README.md"
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.7",

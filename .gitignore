@@ -3,12 +3,25 @@ __pycache__/
 *.py[cod]
 .venv/
 *.egg-info/
+dist/
+build/
 .pytest_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 
 # Runtime artifacts (plan artifacts are per-run outputs)
 artifacts/
+*.log
 
-# Editor
+# OS & Editor
+.DS_Store
 .idea/
 .vscode/

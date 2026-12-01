@@ -1,0 +1,9 @@
+msx (msx-agent)
+Copyright 2026 Victor Sletten
+
+This product includes software developed by Victor Sletten
+(https://github.com/vsletten/msx).
+
+This product bundles the following fonts under the SIL Open Font License 1.1:
+- Inter (https://github.com/rsms/inter) — see LICENSE-Inter.txt
+- JetBrains Mono (https://github.com/JetBrains/JetBrainsMono) — see LICENSE-JetBrainsMono.txt

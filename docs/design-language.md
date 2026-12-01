@@ -6,10 +6,10 @@ organization, terminology — parallel it, don't mimic it.** No trade dress, no
 name echoes, no copied text; conceptual structure only.
 
 Reference dialect: **PatchMyPC**, studied from their public docs/KB (sources at
-bottom). Rationale: their customer base is exactly our segment (mid-market
-Intune shops), and their interaction models were shaped by a decade of feedback
-from the same admins we serve. When our product behaves the way their tools
-behave, our users' instincts transfer for free.
+bottom). Rationale: widely used in mid-market Intune shops, and their
+interaction models were shaped by a decade of feedback from the same admins
+msx is built for. When our product behaves the way their tools behave, users'
+instincts transfer for free.
 
 ## The parallels
 
@@ -48,8 +48,8 @@ class."* Never invent new jargon where their mental model already exists.
 ### 3. Notification cadence — per-event or digest, the operator chooses
 Their publishing alerts offer **real-time per-update messages or a single
 digest at the end of a sync** (Slack/Teams/email). Adopt as a standing option
-on every recurring surface we build: the fleet posture brief (H7) and expiry
-watchdog (H8) each offer `notify: per_event | digest`. Use the word "digest."
+on every recurring surface we build: the fleet posture brief and expiry
+watchdog each offer `notify: per_event | digest`. Use the word "digest."
 
 ### 4. Configuration lives on the object
 Their idiom is **right-click the product in the catalog → configure its
@@ -95,14 +95,13 @@ with customers. Note for the roadmap, don't build yet.
 ## Anti-mimicry rules (hard)
 
 - No PMPC trade dress, product names, iconography, or copied doc text —
-  conceptual structure only. (A privately-shown vendor-flavored variant (H9) is a
-  separate, explicitly-private artifact.)
+  conceptual structure only.
 - Parallels are adopted because they're *right for the audience*, not because
   they're theirs — each one above states its reason; future additions must too.
 - If a parallel ever conflicts with our own doctrine (receipts, guarded
   lifecycle, no-freeform-writes), ours wins.
 
-## Checklist for every new scenario (H6–H9 and beyond)
+## Checklist for every new scenario
 
 1. **Consent**: who gets warned, what's the deferral budget, where's the
    deadline, where is consent-exhaustion recorded?

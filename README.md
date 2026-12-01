@@ -21,7 +21,7 @@ Hosted, msx runs behind a sign-in reverse proxy (for example oauth2-proxy) with
 from then on msx acts on the tenant as that person, with the role the tenant's Entra
 app roles give them. msx acts on a tenant only when the deployment is behind that
 sign-in proxy, has a valid Entra app registration, and the acting person holds a
-current Microsoft sign-in in that tenant (D7). A deployment without a Microsoft
+current Microsoft sign-in in that tenant. A deployment without a Microsoft
 connection (a laptop, or a server without the proxy or the app registration) has no
 tenant: its tenant screens say so, and its tenant routes and MCP tools refuse and name
 what's missing. Deployment, roles and the app registration:
@@ -187,7 +187,7 @@ until there is outcome data; the portal shows the value with its basis);
 Jev, or when it raises `JudgmentError`, dispatch refuses with the reason and the
 operator names the pack (`pack_id`): msx never picks a pack from the symptom's words.
 
-### Trust ladder (graduated autonomy, §4.6)
+### Trust ladder (graduated autonomy)
 
 Four rungs, per verb, most-restrictive-wins per plan (`plan/policy.py`):
 `approve_each` (default — a named human approves), `approve_class` (a human
@@ -304,11 +304,16 @@ its reason.
 - Tenant track: re-verify the /beta surfaces in the connected tenant; read
   deployment status from the Intune report export job; the MCP's Entra
   on-behalf-of seam.
-- Pillar-2 playbooks on the same chassis (alert triage deliberately avoided — SCP's
-  home turf); stale-device hygiene as the onboarding ritual's first supervised
-  write.
-- Per-customer trust-policy files + the monitor agent (§6).
+- Additional operations playbooks on the same chassis (staying focused on
+  endpoint & identity operations rather than SOC alert triage); stale-device
+  hygiene as an onboarding supervised write.
+- Per-tenant trust-policy files and expanded monitoring workflows.
+
+## Contributing & Security
+
+- See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local setup, design principles, and checks (`make check`).
+- See [`SECURITY.md`](SECURITY.md) for how to report security vulnerabilities privately.
 
 ## License
 
-Apache-2.0. See [`LICENSE`](LICENSE).
+Apache-2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
